@@ -1,0 +1,11 @@
+﻿@KtTrading_HostAddress = http://localhost:5282
+
+GET {{KtTrading_HostAddress}}/swagger/v1/swagger.json
+Accept: application/json
+
+###
+
+GET {{KtTrading_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

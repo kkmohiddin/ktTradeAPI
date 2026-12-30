@@ -1,0 +1,26 @@
+﻿using Npgsql;
+
+namespace KtTrading.Data;
+
+public static class DatabaseConnectionFactory
+{
+    public static string GetConnectionString(IConfiguration configuration)
+    {
+        var configuredConnectionString = configuration.GetConnectionString("Postgres")
+            ?? throw new InvalidOperationException("Connection string 'Postgres' is not configured.");
+
+        var connectionString = new NpgsqlConnectionStringBuilder(configuredConnectionString)
+        {
+            Database = "KtTransport"
+        };
+
+        if (string.IsNullOrWhiteSpace(connectionString.Password))
+        {
+            connectionString.Password = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD")
+                ?? throw new InvalidOperationException(
+                    "Set the POSTGRES_PASSWORD environment variable or provide a password in the Postgres connection string.");
+        }
+
+        return connectionString.ConnectionString;
+    }
+}

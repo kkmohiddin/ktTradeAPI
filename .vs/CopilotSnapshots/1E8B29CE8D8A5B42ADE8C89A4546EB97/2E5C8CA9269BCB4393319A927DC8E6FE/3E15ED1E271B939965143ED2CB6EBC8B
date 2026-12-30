@@ -1,0 +1,51 @@
+﻿using KtTrading.Data;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
+{
+    if (builder.Environment.IsDevelopment())
+    {
+        policy.AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+        return;
+    }
+
+    var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+    if (allowedOrigins is not { Length: > 0 })
+    {
+        throw new InvalidOperationException(
+            "Configure at least one Cors:AllowedOrigins value before running outside Development.");
+    }
+
+    policy.WithOrigins(allowedOrigins)
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+}));
+
+var app = builder.Build();
+
+await DatabaseInitializer.InitializeAsync(app.Configuration);
+app.Logger.LogInformation("PostgreSQL database {DatabaseName} and companies table are ready.", "KtTransport");
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+app.UseCors("Frontend");
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

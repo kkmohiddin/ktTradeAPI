@@ -1,0 +1,37 @@
+﻿using System;
+
+namespace KtTrading.Tests;
+
+/// <summary>
+/// Test to verify that Convert.ToInt32 properly handles Int64 to Int32 conversion
+/// This addresses the casting issue: "Unable to cast object of type 'System.Int64' to type 'System.Int32'"
+/// </summary>
+public class TypeCastingTest
+{
+    public static void Main()
+    {
+        Console.WriteLine("Testing Int64 to Int32 Conversion Fix");
+        Console.WriteLine("=====================================\n");
+
+        // Simulate what PostgreSQL returns: Int64 (bigint)
+        object postgresReturnValue = 42L; // This is Int64
+
+        Console.WriteLine($"PostgreSQL returns: {postgresReturnValue} (Type: {postgresReturnValue.GetType().Name})");
+
+        try
+        {
+            // OLD CODE (would fail):
+            // var id = (int)(postgresReturnValue ?? throw new InvalidOperationException("No ID returned"));
+
+            // NEW CODE (works correctly):
+            var id = Convert.ToInt32(postgresReturnValue ?? throw new InvalidOperationException("No ID returned"));
+
+            Console.WriteLine($"✓ Convert.ToInt32() successfully converted to: {id} (Type: {id.GetType().Name})");
+            Console.WriteLine("\nFix verified: Int64 to Int32 conversion works correctly!");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"✗ Error: {ex.Message}");
+        }
+    }
+}

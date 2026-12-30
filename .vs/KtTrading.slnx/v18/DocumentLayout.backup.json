@@ -1,0 +1,189 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Soft\\stdsAPI\\KtTrading\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\controllers\\purchasecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\controllers\\purchasecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\controllers\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\controllers\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\data\\databaseconnectionfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\data\\databaseconnectionfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\kttrading.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\kttrading.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|d:\\soft\\stdsapi\\kttrading\\kttrading\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{15939F55-2A58-8AA5-CB6A-7BE16AFF9301}|KtTrading\\KtTrading.csproj|solutionrelative:kttrading\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Soft\\stdsAPI\\KtTrading\\CastingTest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CastingTest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mohid\\AppData\\Local\\Microsoft\\VisualStudio\\CopilotCli\\session-state\\files\\fix_summary.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\mohid\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1877651518\\CastingTest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CastingTest.cs",
+              "DocumentMoniker": "C:\\Users\\mohid\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1877651518\\CastingTest.cs",
+              "ToolTip": "C:\\Users\\mohid\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1877651518\\CastingTest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-24T17:51:07.789Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "fix_summary.md",
+              "DocumentMoniker": "C:\\Users\\mohid\\AppData\\Local\\Microsoft\\VisualStudio\\CopilotCli\\session-state\\files\\fix_summary.md",
+              "ToolTip": "C:\\Users\\mohid\\AppData\\Local\\Microsoft\\VisualStudio\\CopilotCli\\session-state\\files\\fix_summary.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-24T17:47:38.77Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "KtTrading.http",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\KtTrading.http",
+              "RelativeDocumentMoniker": "KtTrading\\KtTrading.http",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\KtTrading.http",
+              "RelativeToolTip": "KtTrading\\KtTrading.http",
+              "ViewState": "AgIAAAEAAAAAAAAAAIBQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-12-24T16:55:15.925Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CompanyController.cs",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Controllers\\CompanyController.cs",
+              "RelativeDocumentMoniker": "KtTrading\\Controllers\\CompanyController.cs",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Controllers\\CompanyController.cs",
+              "RelativeToolTip": "KtTrading\\Controllers\\CompanyController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAlwGIAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T18:00:04.437Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PurchaseController.cs",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Controllers\\PurchaseController.cs",
+              "RelativeDocumentMoniker": "KtTrading\\Controllers\\PurchaseController.cs",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Controllers\\PurchaseController.cs",
+              "RelativeToolTip": "KtTrading\\Controllers\\PurchaseController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAAwFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:51:06.39Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DatabaseConnectionFactory.cs",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Data\\DatabaseConnectionFactory.cs",
+              "RelativeDocumentMoniker": "KtTrading\\Data\\DatabaseConnectionFactory.cs",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Data\\DatabaseConnectionFactory.cs",
+              "RelativeToolTip": "KtTrading\\Data\\DatabaseConnectionFactory.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAASwBoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T18:34:24.696Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Program.cs",
+              "RelativeDocumentMoniker": "KtTrading\\Program.cs",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Program.cs",
+              "RelativeToolTip": "KtTrading\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-24T17:04:25.812Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Controllers\\Program.cs",
+              "RelativeDocumentMoniker": "KtTrading\\Controllers\\Program.cs",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\Controllers\\Program.cs",
+              "RelativeToolTip": "KtTrading\\Controllers\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T18:34:35.226Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CastingTest.cs",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\CastingTest.cs",
+              "RelativeDocumentMoniker": "CastingTest.cs",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\CastingTest.cs",
+              "RelativeToolTip": "CastingTest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-24T17:47:05.185Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "KtTrading\\appsettings.Development.json",
+              "ToolTip": "D:\\Soft\\stdsAPI\\KtTrading\\KtTrading\\appsettings.Development.json",
+              "RelativeToolTip": "KtTrading\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-24T17:01:00.852Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

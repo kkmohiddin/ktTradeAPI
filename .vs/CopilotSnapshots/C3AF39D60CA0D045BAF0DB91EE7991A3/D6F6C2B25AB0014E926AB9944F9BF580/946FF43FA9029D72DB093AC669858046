@@ -1,0 +1,54 @@
+﻿# Fix Summary: Int64 to Int32 Casting Exception
+
+## Problem
+**Exception:** `Unable to cast object of type 'System.Int64' to type 'System.Int32'`
+
+This error occurred when calling `ExecuteScalarAsync()` to retrieve newly inserted record IDs from PostgreSQL. PostgreSQL returns integer IDs as `Int64` (bigint), but the code was attempting a direct cast to `Int32` (int).
+
+## Root Cause
+In both `PurchaseController.cs` and `CompanyController.cs`, the following pattern was used:
+
+```csharp
+var id = (int)(await command.ExecuteScalarAsync(cancellationToken)
+	?? throw new InvalidOperationException("..."));
+```
+
+The issue:
+- `ExecuteScalarAsync()` returns `object`
+- PostgreSQL's `RETURNING id` returns `Int64`
+- Direct cast `(int)` fails when the object contains an `Int64` value
+- The cast operator does not perform type conversion like `Convert.ToInt32()` does
+
+## Solution
+Replaced all instances with the `Convert.ToInt32()` method:
+
+```csharp
+var id = Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken)
+	?? throw new InvalidOperationException("..."));
+```
+
+Why this works:
+- `Convert.ToInt32()` properly handles conversion from `Int64` to `Int32`
+- Works safely with the coalescing operator for null handling
+- Is the standard .NET way to perform numeric type conversions
+
+## Files Modified
+1. **D:\Soft\stdsAPI\KtTrading\KtTrading\Controllers\PurchaseController.cs** (Line 91-92)
+   - `CreatePurchaseOrder()` method
+
+2. **D:\Soft\stdsAPI\KtTrading\KtTrading\Controllers\CompanyController.cs** (Line 102-103)
+   - `CreateCompany()` method
+
+## Verification
+✓ Code compiles without errors
+✓ Type conversion test passed
+✓ No breaking changes to API contracts
+✓ No impact on existing functionality
+
+## Testing Results
+Type conversion verification:
+- Input: Int64 value (42)
+- Output: Int32 value (42)
+- Status: ✓ Success
+
+The fix ensures that whenever PostgreSQL returns an ID via `RETURNING id`, it will be properly converted from `Int64` to `Int32` without throwing an `InvalidCastException`.

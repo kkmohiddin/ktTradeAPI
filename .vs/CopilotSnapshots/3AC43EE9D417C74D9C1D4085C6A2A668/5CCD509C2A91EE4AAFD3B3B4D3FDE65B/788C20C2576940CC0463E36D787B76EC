@@ -1,0 +1,118 @@
+﻿using System.ComponentModel.DataAnnotations;
+using KtTrading.Data;
+using Microsoft.AspNetCore.Mvc;
+using Npgsql;
+
+namespace KtTrading.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class CompanyController(IConfiguration configuration) : ControllerBase
+{
+    [HttpGet]
+    public async Task<IActionResult> GetCompanies(CancellationToken cancellationToken)
+    {
+        await using var connection = new NpgsqlConnection(
+            DatabaseConnectionFactory.GetConnectionString(configuration));
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new NpgsqlCommand(
+            "SELECT company_id, company_name FROM tbl_companies ORDER BY company_id",
+            connection);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        var companies = new List<CompanyResponse>();
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            companies.Add(new CompanyResponse(reader.GetInt32(0), reader.GetString(1)));
+        }
+
+        return Ok(companies);
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> GetCompany(int id, CancellationToken cancellationToken)
+    {
+        await using var connection = new NpgsqlConnection(
+            DatabaseConnectionFactory.GetConnectionString(configuration));
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new NpgsqlCommand(
+            "SELECT company_id, company_name FROM tbl_companies WHERE company_id = @id",
+            connection);
+        command.Parameters.AddWithValue("id", id);
+
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        if (!await reader.ReadAsync(cancellationToken))
+        {
+            return NotFound();
+        }
+
+        return Ok(new CompanyResponse(reader.GetInt32(0), reader.GetString(1)));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateCompany(
+        [FromBody] CompanyRequest request,
+        CancellationToken cancellationToken)
+    {
+        await using var connection = new NpgsqlConnection(
+            DatabaseConnectionFactory.GetConnectionString(configuration));
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new NpgsqlCommand(
+            "INSERT INTO tbl_companies (company_name) VALUES (@companyName) RETURNING company_id",
+            connection);
+        command.Parameters.AddWithValue("companyName", request.CompanyName.Trim());
+
+        var id = (int)(await command.ExecuteScalarAsync(cancellationToken)
+            ?? throw new InvalidOperationException("The inserted company did not return an ID."));
+
+        return CreatedAtAction(nameof(GetCompany), new { id }, new CompanyResponse(id, request.CompanyName.Trim()));
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> UpdateCompany(
+        int id,
+        [FromBody] CompanyRequest request,
+        CancellationToken cancellationToken)
+    {
+        await using var connection = new NpgsqlConnection(
+            DatabaseConnectionFactory.GetConnectionString(configuration));
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new NpgsqlCommand(
+            "UPDATE tbl_companies SET company_name = @companyName WHERE company_id = @id",
+            connection);
+        command.Parameters.AddWithValue("id", id);
+        command.Parameters.AddWithValue("companyName", request.CompanyName.Trim());
+
+        var rowsAffected = await command.ExecuteNonQueryAsync(cancellationToken);
+        return rowsAffected == 0 ? NotFound() : NoContent();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteCompany(int id, CancellationToken cancellationToken)
+    {
+        await using var connection = new NpgsqlConnection(
+            DatabaseConnectionFactory.GetConnectionString(configuration));
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new NpgsqlCommand(
+            "DELETE FROM tbl_companies WHERE company_id = @id",
+            connection);
+        command.Parameters.AddWithValue("id", id);
+
+        var rowsAffected = await command.ExecuteNonQueryAsync(cancellationToken);
+        return rowsAffected == 0 ? NotFound() : NoContent();
+    }
+
+    public sealed record CompanyResponse(int CompanyId, string CompanyName);
+
+    public sealed class CompanyRequest
+    {
+        [Required]
+        [StringLength(200, MinimumLength = 1)]
+        public string CompanyName { get; init; } = string.Empty;
+    }
+}
